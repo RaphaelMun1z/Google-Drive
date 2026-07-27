@@ -1,0 +1,29 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Dependencies and build artifacts
+node_modules/
+target/
+dist/
+build/
+out/
+coverage/
+
+# IDE and local tooling
+.idea/
+.vscode/
+*.iml
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+.cache/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

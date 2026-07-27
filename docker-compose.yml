@@ -1,0 +1,46 @@
+services:
+  mongodb:
+    image: mongo:8.0
+    container_name: google-drive-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: root
+      MONGO_INITDB_DATABASE: drive_db
+    volumes:
+      - mongodb_data:/data/db
+
+  backend:
+    build:
+      context: ./spring-google-drive
+      dockerfile: Dockerfile
+    container_name: google-drive-backend
+    restart: unless-stopped
+    env_file:
+      - ./spring-google-drive/.env
+    environment:
+      MONGODB_URI: mongodb://root:root@mongodb:27017/drive_db?authSource=admin
+      CORS_ALLOWED_ORIGIN: http://localhost:3000
+      SERVER_PORT: 8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mongodb
+
+  frontend:
+    build:
+      context: ./react-google-drive
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8080
+    container_name: google-drive-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongodb_data:
