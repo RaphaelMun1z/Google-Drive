@@ -1,10 +1,14 @@
 spring:
   application:
     name: google-drive
+
+  mongodb:
+    uri: ${MONGODB_URI}
+
   data:
     mongodb:
-      uri: ${MONGODB_URI}
       auto-index-creation: true
+
   servlet:
     multipart:
       max-file-size: ${MAX_FILE_SIZE}
@@ -16,14 +20,17 @@ server:
 app:
   cors:
     allowed-origin: ${CORS_ALLOWED_ORIGIN}
+
   jwt:
     secret: ${JWT_SECRET}
     expiration: ${JWT_EXPIRATION}
+
   cloudinary:
     cloud-name: ${CLOUDINARY_CLOUD_NAME:}
     api-key: ${CLOUDINARY_API_KEY:}
     api-secret: ${CLOUDINARY_API_SECRET:}
     folder: ${CLOUDINARY_FOLDER}
+
   preview:
     connect-timeout: ${PREVIEW_CONNECT_TIMEOUT:15s}
     request-timeout: ${PREVIEW_REQUEST_TIMEOUT:5m}
